@@ -80,6 +80,17 @@ git log --no-merges --pretty=$'%s\t%h' v0.2.2..HEAD |
 Note that `install.sh` does **not** restart a running service — after an
 update, `sudo systemctl restart pihole-display` is the last step.
 
+## Wiki
+
+This wiki is generated from the [`wiki/`](https://github.com/Ajimaru/pihole-display/tree/main/wiki)
+directory in the repository. A push to `main` that touches those files
+mirrors them into the wiki git repository
+([`.github/workflows/wiki.yml`](https://github.com/Ajimaru/pihole-display/blob/main/.github/workflows/wiki.yml)),
+so edit the pages in the repository, not in the web UI — the next sync
+overwrites them. The workflow needs a personal access token with `repo`
+scope in the repository secret `WIKI_TOKEN`, because `GITHUB_TOKEN` cannot
+push to `<repo>.wiki.git`.
+
 ---
 
 <sub>pihole-display v0.2.3 · [Repository](https://github.com/Ajimaru/pihole-display) · [Releases](https://github.com/Ajimaru/pihole-display/releases) · [Issues](https://github.com/Ajimaru/pihole-display/issues) · [Wiki home](Home) · MIT License</sub>
